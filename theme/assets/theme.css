@@ -1859,3 +1859,9 @@ html body .vy-code-examples .vy-code-example pre {
 #missing .vy-actions {
   justify-content: center;
 }
+
+/* The docs plugin adds a "Copy" pill to every <pre> on the site, the home page's install card too,
+   where it sat over the end of the curl command next to the card's own "Copy code" button. Keep that one. */
+html body .vy-code-example pre > button.docs-copy {
+  display: none;
+}
