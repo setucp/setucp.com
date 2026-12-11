@@ -1752,8 +1752,7 @@ img, svg, picture, video {
 
 /* ---- Touch targets and docs images (preview checks 12-11: 44px minimum, no layout shift) ---- */
 .vy-footer .vy-menu a,
-.vy-credit a,
-.docs-crumbs a {
+.vy-credit a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1769,7 +1768,27 @@ img, svg, picture, video {
 .docs-toc__toggle {
   display: flex;
   align-items: center;
+  justify-content: space-between; /* the chevron to the far edge, not against the label */
+  gap: 0.75rem;
   min-height: 44px;
+}
+/* Breadcrumb: one centred row, no list indent; links are 44px touch targets. */
+html body .docs-crumbs ol:not([class]) { /* outranks the docs list indent ([data-section] :is(ul, ol):not([class])) */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+.docs-crumbs li {
+  display: flex;
+  align-items: center;
+}
+.docs-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
 }
 .docs-search__input,
 .docs-search__button {
@@ -1811,4 +1830,32 @@ html body #hero-split > #hero {
   padding-inline-start: min(var(--setu-pad-start), max(0px, (100cqw - var(--vy-content-width)) / 2));
   padding-inline-end: 0;
   margin-inline: 0; /* .vy-section > * centres it with auto margins, which shrinks a grid item */
+}
+
+/* Preview checks 12-11, second pass. */
+/* Docs "On this page" links: 44px touch targets. */
+.docs-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Long inline code, links and search excerpts wrap instead of running past a 320px screen. */
+main :not(pre) > code,
+.vy-post-list a,
+.vy-excerpt {
+  overflow-wrap: anywhere;
+}
+/* The install card is the box; its command has no second frame inside it. */
+html body .vy-code-examples .vy-code-example pre {
+  border: 0;
+  border-radius: 0;
+}
+/* 404: centred like every other page, not stuck to the left edge. */
+#missing .vy-hero {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+#missing .vy-actions {
+  justify-content: center;
 }
