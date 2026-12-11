@@ -3,7 +3,7 @@
   "name": "Footer",
   "location": "footer",
   "items": [
-    { "label": "GitHub", "url": "https://github.com/setucp/setu" },
+    { "label": "Star on GitHub", "url": "https://github.com/setucp/setu" },
     { "label": "Docs", "url": "/docs" },
     { "label": "Manifests", "url": "https://github.com/setucp/manifests" },
     { "label": "Releases", "url": "https://github.com/setucp/setu/releases" },
