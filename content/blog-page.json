@@ -38,7 +38,8 @@
       "id": "posts",
       "kind": "latest-posts",
       "settings": {
-        "count": 20
+        "count": 12,
+        "paginate": true
       }
     },
     {
