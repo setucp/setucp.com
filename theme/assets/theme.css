@@ -1859,3 +1859,57 @@ html body .vy-code-examples .vy-code-example pre {
 #missing .vy-actions {
   justify-content: center;
 }
+
+/* The docs plugin adds a "Copy" pill to every <pre> on the site, the home page's install card too,
+   where it sat over the end of the curl command next to the card's own "Copy code" button. Keep that one. */
+html body .vy-code-example pre > button.docs-copy {
+  display: none;
+}
+
+/* Page heroes outside the home hero band (/blog) and the archive pages (/category/*, /tag/*, /author/*):
+   on the content rail like the logo and the post cards, not at x=0 (owner, 12-11). Same formula as the masthead. */
+html body .vy-main > .vy-section--hero:not(#missing),
+html body .vy-main > .vy-archive-header,
+html body .vy-main > .vy-section--hero:not(#missing) + .vy-section--post-content,
+html body .vy-main > .vy-post-list {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline-start: calc(max(0px, (100% - var(--vy-content-width)) / 2) + var(--setu-pad-start));
+  padding-inline-end: calc(max(0px, (100% - var(--vy-content-width)) / 2) + var(--setu-pad-end));
+}
+/* Archive pages: Vyasa wraps the title in header.vy-archive-header (the older rules above style a bare
+   h1.vy-archive-title). Same band and title as the /blog hero; the posts in the /blog grid. */
+html body .vy-main > .vy-archive-header {
+  display: block; /* Vyasa's two-column grid has an empty first column; its gap put the title 12px off the rail */
+  background-color: var(--vy-color-surface);
+  background-image:
+    linear-gradient(to right, var(--setu-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--setu-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+html body .vy-archive-header .vy-archive-title {
+  max-width: 42rem;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.75rem, 1.3rem + 2.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+}
+html body .vy-main > .vy-post-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+@media (min-width: 40rem) {
+  html body .vy-main > .vy-post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+  html body .vy-main > .vy-post-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+}
+html body .vy-main > .vy-post-list > .vy-pagination,
+html body .vy-main > .vy-post-list > nav {
+  grid-column: 1 / -1;
+}
