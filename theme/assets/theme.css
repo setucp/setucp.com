@@ -1,141 +1,1861 @@
-/* Setu landing: brand fonts (self-hosted) and polish on top of the Vyasa tokens. */
-@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url(fonts/inter-latin.woff2) format("woff2"); }
-@font-face { font-family: Sora; font-style: normal; font-weight: 100 800; font-display: swap;
-  src: url(fonts/sora-latin.woff2) format("woff2"); }
+/* ==========================================================================
+   Setu Landing Theme — "Control-Plane Blueprint" (Mobile-First)
+   Self-hosted fonts only (same-origin CSP). Pure data/CSS, no external assets.
+   Verified breakpoints: 320px, 390px, 768px, 1024px, 1440px, 1920px
+   ========================================================================== */
 
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: Sora;
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format("woff2");
+}
+
+/* Extended semantic tokens (light default) --------------------------------- */
 :root {
-  --setu-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --setu-glow: color-mix(in srgb, var(--vy-color-primary) 16%, transparent);
+  --setu-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --setu-gutter: 1rem;
+  --setu-safe-top: env(safe-area-inset-top, 0px);
+  --setu-safe-right: env(safe-area-inset-right, 0px);
+  --setu-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --setu-safe-left: env(safe-area-inset-left, 0px);
+  --setu-pad-start: max(var(--setu-gutter), var(--setu-safe-left));
+  --setu-pad-end: max(var(--setu-gutter), var(--setu-safe-right));
+
+  --setu-bg-subtle: #f8f9fc;
+  --setu-surface-2: #e8ecf4;
+  --setu-border-strong: #b8c2d6;
+  --setu-grid-line: rgba(15, 23, 42, 0.045);
+  --setu-accent-soft: rgba(79, 70, 229, 0.08);
+  --setu-accent-ring: rgba(79, 70, 229, 0.30);
+  --setu-focus-color: #4f46e5;
+  --setu-focus-halo: rgba(79, 70, 229, 0.24);
+  --setu-focus-dark-surface: #a5b4fc;
+
+  --setu-success: #15803d;
+  --setu-success-bg: #ecfdf3;
+  --setu-success-border: #86efac;
+
+  --setu-planned: #475569;
+  --setu-planned-bg: #f1f5f9;
+  --setu-planned-border: #cbd5e1;
+
+  --setu-terminal-bg: #0b1020;
+  --setu-terminal-header: #11182e;
+  --setu-terminal-border: #1e2847;
+  --setu-terminal-tab-active: #1c2647;
+  --setu-terminal-text: #e2e8f0;
+  --setu-terminal-muted: #94a3b8;
+  --setu-terminal-prompt: #818cf8;
+
+  --setu-frame-shadow: 0 20px 50px -24px rgba(11, 16, 32, 0.28), 0 1px 3px rgba(11, 16, 32, 0.08);
+  --setu-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
-body.vy { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-feature-settings: "cv11", "ss01"; }
-h1, h2, h3, .vy-hero-title, .vy-section-title, .vy-cta-title { font-family: Sora, Inter, system-ui, sans-serif; }
 
-/* Masthead -------------------------------------------------------------- */
-.vy-masthead { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; padding-inline: max(1.25rem, calc((100% - var(--vy-content-width)) / 2));
-  background: color-mix(in srgb, var(--vy-color-bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--vy-color-border); }
-.vy-masthead > .vy-header, .vy-masthead > .vy-nav { padding: 0; border: 0; width: auto; max-width: none; margin: 0; }
-.vy-masthead > .vy-header { padding-block: .8rem; }
-.vy-tagline { display: none; }
-.vy-site-name { display: inline-flex; align-items: center; gap: .6rem; font-family: Sora, Inter, sans-serif; font-weight: 700;
-  font-size: 1.35rem; letter-spacing: -.02em; text-decoration: none; color: var(--vy-color-text); }
-.vy-logo-mark { display: none; }
-.vy-site-name::before { content: ""; width: 1.9rem; height: 1.9rem; border-radius: .5rem; flex: none;
-  background: url(images/setu-icon.svg) center / contain no-repeat; }
-.vy-nav .vy-menu a { font-size: .95rem; color: var(--vy-color-text-muted); }
-.vy-nav .vy-menu a:hover { color: var(--vy-color-primary); }
-.vy-masthead .vy-nav .vy-menu li:last-child a { color: var(--vy-color-on-primary); background: var(--vy-color-primary); padding: .45rem .9rem; border-radius: 999px; font-weight: 600; }
-.vy-masthead .vy-nav .vy-menu li:last-child a:hover { color: var(--vy-color-on-primary); filter: brightness(1.1); }
-@media (max-width: 960px) {
-  .vy-masthead { flex-wrap: wrap; position: static; }
-  .vy-masthead > .vy-nav { margin-inline-start: auto; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --setu-bg-subtle: #0f1629;
+    --setu-surface-2: #1b2544;
+    --setu-border-strong: #364673;
+    --setu-grid-line: rgba(148, 163, 184, 0.07);
+    --setu-accent-soft: rgba(129, 140, 248, 0.14);
+    --setu-accent-ring: rgba(129, 140, 248, 0.38);
+    --setu-focus-color: #818cf8;
+    --setu-focus-halo: rgba(129, 140, 248, 0.32);
+
+    --setu-success: #34d399;
+    --setu-success-bg: rgba(52, 211, 153, 0.12);
+    --setu-success-border: rgba(52, 211, 153, 0.32);
+
+    --setu-planned: #cbd5e1;
+    --setu-planned-bg: rgba(148, 163, 184, 0.12);
+    --setu-planned-border: rgba(148, 163, 184, 0.28);
+
+    --setu-terminal-bg: #080c18;
+    --setu-terminal-header: #0f162a;
+    --setu-terminal-border: #2c3a63;
+    --setu-terminal-tab-active: #1b2647;
+
+    --setu-frame-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(129, 140, 248, 0.12);
+    --setu-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
 }
-.vy-main { padding-block: 0; max-width: none; padding-inline: 0; }
 
-/* Sections ------------------------------------------------------------- */
-.vy-section > * { max-width: var(--vy-content-width); margin-inline: auto; padding-inline: 1.25rem; }
-.vy-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-.vy-section.vy-section--hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2rem, 4vw, 3rem); }
-.vy-section--code-tabs { padding-top: 0; }
-.vy-product { border: 0; padding-block: 0; }
-.vy-section-title { font-size: clamp(1.7rem, 3.6vw, 2.4rem); letter-spacing: -.03em; line-height: 1.15; text-align: center; margin: 0 auto .6rem; }
-.vy-section-intro { text-align: center; margin: 0 auto 2.5rem; max-width: 46rem; color: var(--vy-color-text-muted); }
-.vy-eyebrow { font-family: Inter, sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-color-primary); }
+[data-theme="dark"] {
+  --setu-bg-subtle: #0f1629;
+  --setu-surface-2: #1b2544;
+  --setu-border-strong: #364673;
+  --setu-grid-line: rgba(148, 163, 184, 0.07);
+  --setu-accent-soft: rgba(129, 140, 248, 0.14);
+  --setu-accent-ring: rgba(129, 140, 248, 0.38);
+  --setu-focus-color: #818cf8;
+  --setu-focus-halo: rgba(129, 140, 248, 0.32);
 
-/* Hero ------------------------------------------------------------------ */
-.vy-section--hero { background:
-  radial-gradient(60rem 28rem at 50% -8rem, var(--setu-glow), transparent 70%), var(--vy-color-bg); }
-.vy-hero { text-align: center; max-width: 60rem; padding: 0; }
-.vy-hero .vy-eyebrow { display: inline-block; padding: .3rem .8rem; border: 1px solid var(--vy-color-border); border-radius: 999px;
-  background: var(--vy-color-surface); margin: 0 0 1.4rem; }
-.vy-hero-title { font-size: clamp(2.3rem, 6.2vw, 4.2rem); line-height: 1.06; letter-spacing: -.045em; margin: 0 0 1.2rem; text-wrap: balance; }
-.vy-hero-sub { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 42rem; margin-inline: auto; color: var(--vy-color-text-muted); }
-.vy-actions { justify-content: center; gap: .8rem; margin-top: 2rem; }
-.vy-btn { padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
-.vy-btn-primary { box-shadow: 0 8px 24px -8px var(--vy-color-primary); }
+  --setu-success: #34d399;
+  --setu-success-bg: rgba(52, 211, 153, 0.12);
+  --setu-success-border: rgba(52, 211, 153, 0.32);
 
-/* Install terminal -------------------------------------------------------- */
-.vy-code-tabs .vy-section-title, .vy-code-tabs .vy-section-intro { text-align: center; }
-.vy-code-examples { max-width: 54rem; margin-inline: auto; background: #0b1020; border: 1px solid #232a46; border-radius: 16px;
-  box-shadow: 0 24px 60px -24px rgba(79, 70, 229, .45); }
-.vy-code-tabs [role=tablist] { border-bottom: 1px solid #232a46; background: #0e1430; padding: .6rem; }
-.vy-code-tabs button { background: transparent; border: 1px solid transparent; color: #9ca4b4; border-radius: 8px; font-size: .85rem; }
-.vy-code-tabs [role=tab][aria-selected=true] { background: #1b2247; color: #fff; border-color: #2a3262; }
-.vy-code-example { position: relative; padding: 1.1rem 1.25rem 1.25rem; color: #e5e7f0; }
-.vy-code-example h3, .vy-code-language { display: none; }
-.vy-code-example pre { background: transparent; border: 0; padding: 0; margin: 0; overflow: visible; }
-.vy-code-example code { white-space: pre-wrap; word-break: break-all; font-family: var(--setu-mono); font-size: .92rem; line-height: 1.7; color: #e5e7f0; }
-.vy-code-example pre::before { content: "$ "; color: #818cf8; font-family: var(--setu-mono); user-select: none; }
-.vy-code-example > button { margin-top: 1rem; background: #4f46e5; color: #fff; border-color: transparent; font-weight: 600; font-size: .85rem; padding: .45rem .9rem; }
-.vy-code-feedback { color: #a5b4fc; }
+  --setu-planned: #cbd5e1;
+  --setu-planned-bg: rgba(148, 163, 184, 0.12);
+  --setu-planned-border: rgba(148, 163, 184, 0.28);
 
-/* Cards ------------------------------------------------------------------- */
-.vy-product-items { gap: 1.1rem; }
-.vy-product-items > li { background: var(--vy-color-bg); border-color: var(--vy-color-border); box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
-  padding: 1.6rem; transition: border-color .15s, transform .15s; }
-.vy-scope-how .vy-product-items > li, .vy-scope-built-for .vy-product-items > li, .vy-scope-roadmap .vy-product-items > li { background: var(--vy-color-bg); }
-.vy-product-items > li:hover { border-color: color-mix(in srgb, var(--vy-color-primary) 55%, var(--vy-color-border)); }
-.vy-product-items h3 { margin: .5rem 0 .55rem; font-size: 1.12rem; letter-spacing: -.01em; }
-.vy-product-items p { margin: 0; color: var(--vy-color-text-muted); font-size: .96rem; line-height: 1.6; }
-.vy-product-items code { font-family: var(--setu-mono); font-size: .88em; background: var(--vy-color-surface); padding: .1em .35em; border-radius: 4px; }
-.vy-product-items .vy-eyebrow, .vy-flow-label { display: block; font-size: .72rem; }
-.vy-step-number { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 50%;
-  background: color-mix(in srgb, var(--vy-color-primary) 14%, transparent); color: var(--vy-color-primary); font-weight: 700; margin: 0 .6rem 0 0; }
-.vy-status { font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
-.vy-product-items a { color: inherit; text-decoration: none; }
-.vy-product-items a:hover { color: var(--vy-color-primary); }
+  --setu-terminal-bg: #080c18;
+  --setu-terminal-header: #0f162a;
+  --setu-terminal-border: #2c3a63;
+  --setu-terminal-tab-active: #1b2647;
 
-/* CTA and footer ------------------------------------------------------------ */
-.vy-cta { text-align: center; padding-block: 1rem; }
-.vy-cta-title { font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.03em; margin: 0 0 .6rem; color: #fff; }
-.vy-cta-sub { color: rgba(255, 255, 255, .86); }
-.vy-section--cta-band .vy-btn-primary { background: #fff; color: #3730a3; box-shadow: none; }
-.vy-footer { margin-top: 0; padding-block: 2.5rem; border-top: 1px solid var(--vy-color-border); background: var(--vy-color-surface); }
-.vy-footer-inner, .vy-footer .vy-nav { max-width: var(--vy-content-width); margin-inline: auto; padding-inline: 1.25rem; width: 100%; }
-.vy-footer .vy-menu { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; list-style: none; padding: 0; margin: 0 0 1.2rem; }
-.vy-footer .vy-menu a { color: var(--vy-color-text-muted); text-decoration: none; font-size: .92rem; }
-.vy-footer .vy-menu a:hover { color: var(--vy-color-primary); }
-.vy-footer::after { content: "Setu is open source software under the AGPL-3.0 licence."; display: block; color: var(--vy-color-text-muted); font-size: .85rem; }
+  --setu-frame-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(129, 140, 248, 0.12);
+  --setu-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
 
-/* Content pages ---------------------------------------------------------- */
-.vy-page, .vy-single, .vy-post-content, .vy-main > .vy-section--post-content { max-width: 46rem; margin-inline: auto; padding: 3rem 1.25rem; }
-pre, code { font-family: var(--setu-mono); }
-.vy-footer .vy-nav-toggle { display: none !important; }
-.vy-footer .vy-nav .vy-menu { display: flex !important; flex-direction: row; flex-wrap: wrap; }
-.vy-footer::after { max-width: var(--vy-content-width); margin-inline: auto; padding-inline: 1.25rem; }
-.vy-status-cards .vy-product-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 960px) { .vy-status-cards .vy-product-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .vy-status-cards .vy-product-items { grid-template-columns: 1fr; } }
+/* ==========================================================================
+   BASE MOBILE-FIRST STYLES (320px+)
+   ========================================================================== */
 
-/* Feature grid uses .vy-cards / .vy-card: match the product cards. */
-.vy-cards .vy-card { background: var(--vy-color-surface); border: 1px solid var(--vy-color-border); border-radius: 12px; padding: 1.6rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .04); transition: border-color .15s; }
-.vy-section[class*="vy-scope-"] .vy-cards .vy-card, .vy-section[class*="vy-scope-"] .vy-product-items > li { background: var(--vy-color-bg); }
-.vy-cards .vy-card:hover { border-color: color-mix(in srgb, var(--vy-color-primary) 55%, var(--vy-color-border)); }
-.vy-card-title { font-family: Sora, Inter, sans-serif; font-size: 1.12rem; letter-spacing: -.01em; margin: .5rem 0 .55rem; }
-.vy-card-title a { color: inherit; text-decoration: none; }
-.vy-card-title a:hover { color: var(--vy-color-primary); }
-.vy-card-body { margin: 0; color: var(--vy-color-text-muted); font-size: .96rem; line-height: 1.6; }
-.vy-cards .vy-eyebrow { margin: 0; font-size: .72rem; }
-.vy-cards { gap: 1.1rem; }
-#footer.vy-section--menu { display: none; } /* the footer menu is shown by the theme footer, not in the page body */
-.vy-main pre { white-space: pre-wrap; word-break: break-word; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-/* Search results and archives: the reading column, not the full width. */
-.vy-main > .vy-archive-title, .vy-main > .vy-post-list { max-width: 46rem; margin-inline: auto; padding-inline: 1.25rem; }
-.vy-main > .vy-archive-title { padding-top: clamp(2rem, 6vw, 3rem); margin-bottom: 1.5rem; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); letter-spacing: -0.02em; }
-.vy-main > .vy-post-list { display: grid; gap: 1rem; padding-bottom: 3rem; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
 
-/* Blog index: the latest-posts cards on /blog, cover image on top. */
-.vy-latest-posts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
-.vy-latest-posts .vy-post-card { display: flex; flex-direction: column; gap: .5rem; padding: 0 0 1.25rem; overflow: hidden; transition: border-color .15s, transform .15s; }
-.vy-latest-posts .vy-post-card:hover { border-color: var(--vy-color-primary); transform: translateY(-2px); }
-.vy-latest-posts .vy-post-card__thumb { order: -1; width: 100%; aspect-ratio: 1200 / 630; height: auto; object-fit: cover; border-radius: 0; margin: 0 0 .5rem; }
-.vy-latest-posts .vy-post-card__link { padding-inline: 1.25rem; font-family: Sora, Inter, sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.3; color: var(--vy-color-text); text-decoration: none; }
-.vy-latest-posts .vy-post-card__link::after { content: ""; position: absolute; inset: 0; }
-.vy-latest-posts .vy-post-card { position: relative; }
-.vy-latest-posts .vy-post-card__meta { order: 1; padding-inline: 1.25rem; font-size: .85rem; color: var(--vy-color-text-muted); }
-.vy-latest-posts .vy-post-card__excerpt { margin: 0; padding-inline: 1.25rem; color: var(--vy-color-text-muted); font-size: .95rem; }
-.vy-blog-intro { text-align: center; }
+body.vy {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  font-size: max(1rem, 16px);
+  line-height: 1.62;
+  color: var(--vy-color-text);
+  background: var(--vy-color-bg);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4,
+.vy-hero-title,
+.vy-section-title,
+.vy-cta-title,
+.vy-card-title {
+  font-family: Sora, Inter, system-ui, sans-serif;
+  color: var(--vy-color-text);
+}
+
+pre, code, kbd, samp {
+  font-family: var(--setu-mono);
+}
+
+img, svg, picture, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessible focus states (WCAG AA contrast in light, dark, and dark panels) */
+:is(a, button, input, select, textarea, summary, pre, [tabindex]):focus-visible {
+  outline: 2px solid var(--setu-focus-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--setu-focus-halo);
+}
+
+:is(.vy-code-examples, #start) :is(a, button, pre, [tabindex]):focus-visible {
+  outline: 2px solid var(--setu-focus-dark-surface);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(165, 180, 252, 0.28);
+}
+
+.vy-main {
+  padding-block: 0;
+  max-width: none;
+  padding-inline: 0;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   MASTHEAD & COLLAPSIBLE MOBILE NAVIGATION (320px+ base)
+   Vyasa's base CSS collapses .vy-nav .vy-menu behind .vy-nav-toggle below
+   breakpoint_md_px (960px). We preserve that toggle behavior on mobile and
+   expand to an inline horizontal bar at min-width: 60rem (960px).
+   ========================================================================== */
+.vy-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 3.75rem;
+  padding-top: var(--setu-safe-top);
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  background: color-mix(in srgb, var(--vy-color-bg) 92%, transparent);
+  backdrop-filter: saturate(1.3) blur(10px);
+  border-bottom: 1px solid var(--vy-color-border);
+}
+
+.vy-masthead > .vy-header,
+.vy-masthead > .vy-nav {
+  padding: 0;
+  border: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+.vy-masthead > .vy-header {
+  padding-block: 0.45rem;
+}
+
+.vy-masthead > .vy-nav {
+  margin-inline-start: auto;
+}
+
+.vy-tagline,
+.vy-logo-mark {
+  display: none;
+}
+
+.vy-site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-family: Sora, Inter, sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  color: var(--vy-color-text);
+}
+
+.vy-site-name::before {
+  content: "";
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 5px;
+  flex: none;
+  background: url(images/setu-icon.svg) center / contain no-repeat;
+}
+
+/* Accessible >=44px mobile menu button */
+.vy-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  background: var(--vy-color-surface);
+  color: var(--vy-color-text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vy-nav-toggle:hover {
+  border-color: var(--setu-border-strong);
+  background: var(--setu-surface-2);
+}
+
+.vy-masthead .vy-nav .vy-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0.85rem;
+  gap: 0.25rem;
+}
+
+.vy-masthead .vy-nav .vy-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--vy-radius, 6px);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--vy-color-text-muted);
+  text-decoration: none;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.vy-masthead .vy-nav .vy-menu a:hover {
+  color: var(--vy-color-text);
+  background: var(--vy-color-surface);
+}
+
+.vy-masthead .vy-nav .vy-menu li:last-child a {
+  justify-content: center;
+  color: var(--vy-color-on-primary);
+  background: var(--vy-color-primary);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--vy-radius, 6px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.vy-masthead .vy-nav .vy-menu li:last-child a:hover {
+  color: var(--vy-color-on-primary);
+  background: var(--vy-color-primary);
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   SECTIONS, FLUID TYPOGRAPHY & BUTTONS (320px+ mobile base)
+   ========================================================================== */
+.vy-section {
+  padding-block: clamp(2.25rem, 4.5vw, 4.75rem);
+  border-bottom: 1px solid var(--vy-color-border);
+  min-width: 0;
+}
+
+.vy-section > * {
+  max-width: var(--vy-content-width);
+  margin-inline: auto;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  min-width: 0;
+}
+
+.vy-product {
+  border: 0;
+  padding-block: 0;
+  min-width: 0;
+}
+
+.vy-section-title {
+  font-size: clamp(1.45rem, 1.15rem + 1.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-align: left;
+  margin: 0 0 0.65rem;
+  max-width: 34rem;
+}
+
+.vy-section-intro {
+  text-align: left;
+  margin: 0 0 1.75rem;
+  max-width: 44rem;
+  color: var(--vy-color-text-muted);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.62;
+}
+
+.vy-eyebrow,
+.vy-flow-label {
+  font-family: var(--setu-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vy-color-primary);
+}
+
+/* Buttons (>=44px tap targets; full-width stack on phones, inline >=640px) */
+.vy-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  margin-top: 1.35rem;
+}
+
+.vy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--vy-radius, 6px);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid var(--vy-color-border);
+  background: var(--vy-color-bg);
+  color: var(--vy-color-text);
+  transition: border-color 0.14s ease, background-color 0.14s ease, filter 0.14s ease;
+}
+
+.vy-btn:hover {
+  border-color: var(--setu-border-strong);
+  background: var(--vy-color-surface);
+}
+
+.vy-btn-primary {
+  background: var(--vy-color-primary);
+  border-color: var(--vy-color-primary);
+  color: var(--vy-color-on-primary);
+  box-shadow: 0 1px 2px rgba(11, 16, 32, 0.16);
+}
+
+.vy-btn-primary:hover {
+  background: var(--vy-color-primary);
+  border-color: var(--vy-color-primary);
+  color: var(--vy-color-on-primary);
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   HOME: HERO + INSTALL SPLIT + DASHBOARD SHOWCASE (320px+ mobile base)
+   ========================================================================== */
+#hero-band {
+  position: relative;
+  padding-block: clamp(1.5rem, 3.2vw, 3.25rem) clamp(2rem, 4.5vw, 4.25rem);
+  background-color: var(--vy-color-bg);
+  background-image:
+    linear-gradient(to right, var(--setu-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--setu-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-bottom: 1px solid var(--vy-color-border);
+  min-width: 0;
+}
+
+#hero-band > * {
+  max-width: var(--vy-content-width);
+  margin-inline: auto;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  min-width: 0;
+}
+
+#hero-split {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+/* Mobile-first 1-column stack (supports direct-child and wrapper-div columns DOM) */
+#hero-split:has(> .vy-section),
+#hero-split > :has(> .vy-section) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: none;
+  padding-inline: 0;
+  min-width: 0;
+}
+
+#hero-split .vy-section {
+  padding-block: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#hero-split .vy-section > * {
+  max-width: 100%;
+  padding-inline: 0;
+  margin-inline: 0;
+  min-width: 0;
+}
+
+#hero .vy-hero {
+  text-align: left;
+  max-width: 42rem;
+  padding: 0;
+  min-width: 0;
+}
+
+#hero .vy-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.3rem 0.65rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--vy-color-border);
+  border-radius: 4px;
+  background: var(--vy-color-surface);
+  color: var(--vy-color-text-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+#hero .vy-eyebrow::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 2px;
+  background: var(--vy-color-primary);
+  flex: none;
+}
+
+#hero .vy-hero-title {
+  font-size: clamp(1.75rem, 1.3rem + 2.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  margin: 0 0 0.9rem;
+  text-wrap: balance;
+}
+
+#hero .vy-hero-sub {
+  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  line-height: 1.62;
+  color: var(--vy-color-text-muted);
+  margin: 0;
+  max-width: 36rem;
+}
+
+/* Install terminal: self-contained horizontal scroll inside <pre>, pinned >=44px Copy */
+#install {
+  scroll-margin-top: 5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#install .vy-code-tabs {
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#install .vy-section-title {
+  font-family: var(--setu-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vy-color-primary);
+  margin: 0 0 0.35rem;
+}
+
+#install .vy-section-intro {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--vy-color-text-muted);
+  margin: 0 0 0.85rem;
+  max-width: none;
+}
+
+.vy-code-examples {
+  max-width: 100%;
+  min-width: 0;
+  background: var(--setu-terminal-bg);
+  border: 1px solid var(--setu-terminal-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--setu-frame-shadow);
+}
+
+.vy-code-tabs [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--setu-terminal-header);
+  border-bottom: 1px solid var(--setu-terminal-border);
+}
+
+.vy-code-tabs [role="tablist"]::before {
+  content: "SH";
+  font-family: var(--setu-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--setu-terminal-prompt);
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-radius: 3px;
+  padding: 0.16rem 0.42rem;
+  margin-inline-end: 0.25rem;
+}
+
+.vy-code-tabs [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--setu-terminal-muted);
+  border-radius: 4px;
+  font-family: var(--setu-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.vy-code-tabs [role="tab"]:hover {
+  color: #f8fafc;
+}
+
+.vy-code-tabs [role="tab"][aria-selected="true"] {
+  background: var(--setu-terminal-tab-active);
+  color: #f8fafc;
+  border-color: #334273;
+}
+
+.vy-code-example {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  color: var(--setu-terminal-text);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.vy-code-example h3,
+.vy-code-language {
+  display: none;
+}
+
+/* Code scrolls horizontally inside its own box, never expanding the page */
+.vy-code-example pre {
+  display: block;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0 0 0.5rem;
+  margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  white-space: pre;
+  word-break: normal;
+  scrollbar-width: thin;
+  scrollbar-color: #364673 transparent;
+}
+
+.vy-code-example pre::before {
+  content: "$ ";
+  color: var(--setu-terminal-prompt);
+  font-family: var(--setu-mono);
+  font-weight: 600;
+  user-select: none;
+}
+
+.vy-code-example code {
+  font-family: var(--setu-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--setu-terminal-text);
+  white-space: pre;
+}
+
+.vy-code-example > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1rem;
+  background: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #6366f1;
+  border-radius: 5px;
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.14s ease;
+}
+
+.vy-code-example > button:hover {
+  filter: brightness(1.12);
+}
+
+.vy-code-feedback {
+  display: inline-block;
+  margin-inline-start: 0.65rem;
+  font-family: var(--setu-mono);
+  font-size: 0.8125rem;
+  color: #a5b4fc;
+}
+
+/* Hero Dashboard Screenshot Showcase (fixed 16:10 ratio, zero CLS) */
+#hero-band::after {
+  content: "";
+  display: block;
+  width: min(calc(100% - var(--setu-pad-start) - var(--setu-pad-end)), var(--vy-content-width));
+  aspect-ratio: 16 / 10;
+  margin: clamp(1.5rem, 3.4vw, 2.75rem) auto 0;
+  border-radius: 8px;
+  border: 1px solid var(--vy-color-border);
+  background:
+    var(--vy-color-surface)
+    url(images/img-dashboard-hero.png) center / cover no-repeat;
+  box-shadow: var(--setu-frame-shadow);
+}
+
+/* ==========================================================================
+   HOW IT WORKS (#how) — Mobile 1-col stepper + fixed-ratio architecture.svg
+   ========================================================================== */
+#how {
+  scroll-margin-top: 4.5rem;
+}
+
+#how .vy-product-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#how .vy-product-items > li {
+  position: relative;
+  min-width: 0;
+  background: var(--vy-color-bg);
+  border: 1px solid var(--vy-color-border);
+  border-top: 2px solid var(--vy-color-primary);
+  border-radius: var(--vy-radius, 6px);
+  padding: 1.25rem;
+  box-shadow: var(--setu-card-shadow);
+}
+
+#how .vy-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.35rem;
+  border-radius: 4px;
+  background: var(--setu-accent-soft);
+  border: 1px solid var(--setu-accent-ring);
+  color: var(--vy-color-primary);
+  font-family: var(--setu-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0.5rem 0 0;
+}
+
+#how .vy-flow-label {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#how .vy-product-items h3 {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0.7rem 0 0.45rem;
+}
+
+#how .vy-product-items p {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+#how .vy-product-items code {
+  font-size: 0.875em;
+  background: var(--vy-color-surface);
+  border: 1px solid var(--vy-color-border);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  color: var(--vy-color-text);
+  overflow-wrap: anywhere;
+}
+
+/* Architecture diagram plate (fixed 1200/430 aspect ratio, zero CLS) */
+#how .vy-product::after {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 430;
+  margin-top: 1.4rem;
+  border-radius: var(--vy-radius, 6px);
+  border: 1px solid var(--vy-color-border);
+  background:
+    #f8fafc
+    url(images/architecture.svg) center / contain no-repeat;
+  box-shadow: var(--setu-card-shadow);
+}
+
+/* ==========================================================================
+   FEATURES (#features) — Hairline ledger grid (1-col mobile -> 2 -> 3)
+   ========================================================================== */
+#features {
+  scroll-margin-top: 4.5rem;
+}
+
+#features .vy-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--vy-color-border);
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+#features .vy-card {
+  min-width: 0;
+  background: var(--vy-color-bg);
+  border: 0;
+  border-radius: 0;
+  padding: 1.35rem 1.25rem;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+#features .vy-card:hover {
+  background: var(--setu-bg-subtle);
+}
+
+#features .vy-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: 3px;
+  background: var(--setu-accent-soft);
+  color: var(--vy-color-primary);
+}
+
+#features .vy-card-title {
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.45rem;
+}
+
+#features .vy-card-body {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   PANEL TOUR (#panel-tour) — 1-col mobile -> 2-col desktop, 16:10 frames
+   ========================================================================== */
+#panel-tour .vy-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+#panel-tour .vy-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--vy-color-bg);
+  border: 1px solid var(--vy-color-border);
+  border-radius: 8px;
+  padding: 0 0 1.35rem;
+  overflow: hidden;
+  box-shadow: var(--setu-card-shadow);
+  transition: border-color 0.15s ease;
+}
+
+#panel-tour .vy-card:hover {
+  border-color: var(--setu-border-strong);
+}
+
+#panel-tour .vy-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--vy-color-border);
+  background-color: var(--vy-color-surface);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-bottom: 1.1rem;
+}
+
+#panel-tour .vy-card:nth-child(1)::before {
+  background-image: url(images/img-dashboard-sites.png);
+}
+
+#panel-tour .vy-card:nth-child(2)::before {
+  background-image: url(images/img-dashboard-deploy.png);
+}
+
+#panel-tour .vy-eyebrow,
+#panel-tour .vy-card-title,
+#panel-tour .vy-card-body {
+  padding-inline: 1.25rem;
+}
+
+#panel-tour .vy-eyebrow {
+  margin: 0 0 0.4rem;
+}
+
+#panel-tour .vy-card-title {
+  font-size: clamp(1.1rem, 1.02rem + 0.25vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.45rem;
+}
+
+#panel-tour .vy-card-body {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   BUILT FOR (#built-for) — 1-col mobile -> 2-col tablet -> 4-col desktop
+   ========================================================================== */
+#built-for .vy-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+#built-for .vy-card {
+  min-width: 0;
+  background: var(--vy-color-surface);
+  border: 1px solid var(--vy-color-border);
+  border-left: 3px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  padding: 1.2rem;
+  box-shadow: none;
+  transition: border-color 0.14s ease, border-left-color 0.14s ease;
+}
+
+#built-for .vy-card:hover {
+  border-color: var(--setu-border-strong);
+  border-left-color: var(--vy-color-primary);
+}
+
+#built-for .vy-eyebrow {
+  margin: 0 0 0.4rem;
+}
+
+#built-for .vy-card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+#built-for .vy-card-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#built-for .vy-card-title a::after {
+  content: " ->";
+  font-family: var(--setu-mono);
+  font-size: 0.85em;
+  color: var(--vy-color-primary);
+  margin-inline-start: 0.25rem;
+}
+
+#built-for .vy-card-title a:hover {
+  color: var(--vy-color-primary);
+}
+
+#built-for .vy-card-body {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   WHY (#why) — Trade-off ledger (1-col mobile/tablet -> 3-col desktop)
+   ========================================================================== */
+#why .vy-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+#why .vy-card {
+  min-width: 0;
+  background: var(--vy-color-bg);
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  padding: 1.35rem;
+  box-shadow: var(--setu-card-shadow);
+}
+
+#why .vy-eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--vy-color-text-muted);
+}
+
+#why .vy-card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+}
+
+#why .vy-card-body {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   ROADMAP (#roadmap) — Status ledger (1-col mobile -> 2-col -> 3-col)
+   ========================================================================== */
+#roadmap {
+  scroll-margin-top: 4.5rem;
+}
+
+.vy-status-cards .vy-product-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vy-status-cards .vy-product-items > li {
+  min-width: 0;
+  background: var(--vy-color-surface);
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  padding: 1.25rem;
+  transition: border-color 0.14s ease;
+}
+
+.vy-status-cards .vy-product-items > li:hover {
+  border-color: var(--setu-border-strong);
+}
+
+.vy-status-cards .vy-product-items h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.vy-status-cards .vy-product-items p {
+  margin: 0;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.vy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--setu-mono);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  color: var(--setu-planned);
+  background: var(--setu-planned-bg);
+  border: 1px solid var(--setu-planned-border);
+}
+
+.vy-status::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.vy-status--available,
+.vy-status[data-status="available"],
+#roadmap .vy-product-items > li:first-child .vy-status {
+  color: var(--setu-success);
+  background: var(--setu-success-bg);
+  border-color: var(--setu-success-border);
+}
+
+#roadmap .vy-product-items > li:first-child {
+  background: var(--vy-color-bg);
+  border-color: var(--setu-success-border);
+}
+
+/* ==========================================================================
+   CLOSING CTA (#start) & SAFE-AREA FOOTER
+   ========================================================================== */
+#start {
+  border-bottom: 0;
+  border-top: 2px solid var(--vy-color-primary);
+  background-color: #0b1020;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+#start .vy-cta {
+  text-align: left;
+  padding-block: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 46rem;
+}
+
+#start .vy-cta-title {
+  font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 0.65rem;
+  color: #f1f5f9;
+}
+
+#start .vy-cta-sub {
+  margin: 0 0 1.35rem;
+  color: #cbd5e1;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.62;
+  max-width: 38rem;
+}
+
+#start .vy-btn-primary {
+  background: #818cf8;
+  border-color: #818cf8;
+  color: #0b1020;
+  font-weight: 700;
+}
+
+#start .vy-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.vy-footer {
+  margin-top: 0;
+  padding-top: 2rem;
+  padding-bottom: calc(2rem + var(--setu-safe-bottom));
+  border-top: 1px solid var(--vy-color-border);
+  background: var(--vy-color-surface);
+}
+
+.vy-footer-inner,
+.vy-footer .vy-nav {
+  max-width: var(--vy-content-width);
+  margin-inline: auto;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  width: 100%;
+}
+
+.vy-footer .vy-nav-toggle {
+  display: none !important;
+}
+
+.vy-footer .vy-nav .vy-menu {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem;
+}
+
+.vy-footer .vy-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--vy-color-text-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.vy-footer .vy-menu a:hover {
+  color: var(--vy-color-primary);
+}
+
+.vy-footer::after {
+  content: "Setu is open source software under the AGPL-3.0 licence. All third-party product names are trademarks of their respective owners.";
+  display: block;
+  max-width: var(--vy-content-width);
+  margin-inline: auto;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  color: var(--vy-color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.vy-credit {
+  max-width: var(--vy-content-width);
+  margin: 0.6rem auto 0;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  font-size: 0.8125rem;
+  color: var(--vy-color-text-muted);
+}
+
+.vy-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--vy-color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vy-credit a:hover {
+  color: var(--vy-color-primary);
+}
+
+#footer.vy-section--menu {
+  display: none;
+}
+
+/* ==========================================================================
+   INNER TEMPLATES (single, page, /install, /security, /docs, /blog, search, 404)
+   ========================================================================== */
+.vy-main > .vy-section--hero {
+  background-color: var(--vy-color-surface);
+  background-image:
+    linear-gradient(to right, var(--setu-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--setu-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+}
+
+.vy-main > .vy-section--hero .vy-hero {
+  text-align: left;
+  max-width: 46rem;
+  margin-inline: 0;
+}
+
+.vy-main > .vy-section--hero .vy-hero-title {
+  font-size: clamp(1.65rem, 1.25rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.vy-main > .vy-section--hero .vy-hero-sub {
+  color: var(--vy-color-text-muted);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  margin: 0;
+  max-width: 40rem;
+}
+
+.vy-page,
+.vy-single,
+.vy-post-content,
+.vy-main > .vy-section--post-content {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+  border-bottom: 0;
+  min-width: 0;
+}
+
+.vy-main > .vy-section--post-content > * {
+  padding-inline: 0;
+}
+
+.vy-post-content h1,
+.vy-single h1,
+.vy-page h1 {
+  font-size: clamp(1.65rem, 1.25rem + 1.8vw, 2.45rem);
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+  margin: 0 0 1rem;
+}
+
+.vy-post-content h2,
+.vy-single h2,
+.vy-page h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--vy-color-border);
+}
+
+.vy-post-content h3,
+.vy-single h3,
+.vy-page h3 {
+  font-size: clamp(1.08rem, 1rem + 0.3vw, 1.18rem);
+  letter-spacing: -0.015em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.vy-post-content p,
+.vy-post-content li {
+  color: var(--vy-color-text);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.vy-post-content a {
+  color: var(--vy-color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.vy-post-content code {
+  font-size: 0.875em;
+  background: var(--vy-color-surface);
+  border: 1px solid var(--vy-color-border);
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Inner-page code blocks scroll inside their own box, never widening page */
+.vy-main pre {
+  display: block;
+  max-width: 100%;
+  background: var(--setu-terminal-bg);
+  color: var(--setu-terminal-text);
+  border: 1px solid var(--setu-terminal-border);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  white-space: pre;
+  word-break: normal;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin: 1.25rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: #364673 transparent;
+}
+
+.vy-main pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.vy-post-content blockquote {
+  margin: 1.4rem 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--vy-color-primary);
+  background: var(--vy-color-surface);
+  border-radius: 0 var(--vy-radius, 6px) var(--vy-radius, 6px) 0;
+  color: var(--vy-color-text-muted);
+}
+
+.vy-post-content table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1.4rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vy-post-content th,
+.vy-post-content td {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--vy-color-border);
+}
+
+.vy-post-content th {
+  font-family: var(--setu-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vy-color-text-muted);
+  background: var(--vy-color-surface);
+}
+
+/* Responsive images with fixed ratios to prevent CLS */
+.vy-post-content figure,
+.vy-docs-content figure {
+  margin: 1.5rem 0;
+}
+
+.vy-post-content img,
+.vy-docs-content img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  border: 1px solid var(--vy-color-border);
+  box-shadow: var(--setu-card-shadow);
+}
+
+.vy-post-content img[src*="img-dashboard-"],
+.vy-docs-content img[src*="img-dashboard-"] {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.vy-post-content figcaption,
+.vy-docs-content figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--vy-color-text-muted);
+}
+
+.vy-docs-nav a,
+.vy-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--vy-color-text-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.vy-docs-nav a:hover,
+.vy-docs-nav a[aria-current="page"],
+.vy-toc a:hover {
+  color: var(--vy-color-primary);
+}
+
+/* Blog index (/blog), archives, pagination & search */
+.vy-main > .vy-archive-title,
+.vy-main > .vy-post-list,
+.vy-section--search-box > * {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline-start: var(--setu-pad-start);
+  padding-inline-end: var(--setu-pad-end);
+}
+
+.vy-main > .vy-archive-title {
+  padding-top: clamp(1.75rem, 4.5vw, 3rem);
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem);
+  letter-spacing: -0.03em;
+}
+
+.vy-main > .vy-post-list {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.vy-latest-posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.vy-latest-posts .vy-post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0 0 1.25rem;
+  background: var(--vy-color-bg);
+  border: 1px solid var(--vy-color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--setu-card-shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.vy-latest-posts .vy-post-card:hover {
+  border-color: var(--vy-color-primary);
+  transform: translateY(-2px);
+}
+
+.vy-latest-posts .vy-post-card__thumb {
+  order: -1;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0;
+  border-bottom: 1px solid var(--vy-color-border);
+  margin: 0 0 0.5rem;
+}
+
+.vy-latest-posts .vy-post-card__link {
+  padding-inline: 1.15rem;
+  font-family: Sora, Inter, sans-serif;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--vy-color-text);
+  text-decoration: none;
+}
+
+.vy-latest-posts .vy-post-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vy-latest-posts .vy-post-card__meta {
+  order: 1;
+  padding-inline: 1.15rem;
+  font-family: var(--setu-mono);
+  font-size: 0.8125rem;
+  color: var(--vy-color-text-muted);
+}
+
+.vy-latest-posts .vy-post-card__excerpt {
+  margin: 0;
+  padding-inline: 1.15rem;
+  color: var(--vy-color-text-muted);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.vy-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.vy-pagination a,
+.vy-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  color: var(--vy-color-text);
+  text-decoration: none;
+}
+
+.vy-search-box input[type="search"],
+.vy-section--search-box input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--vy-color-border);
+  border-radius: var(--vy-radius, 6px);
+  background: var(--vy-color-bg);
+  color: var(--vy-color-text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+.vy-search-box button,
+.vy-section--search-box button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST BREAKPOINT ENHANCEMENTS (min-width ONLY)
+   - 40rem  (640px):  large phone / small tablet (Vyasa breakpoint_sm_px)
+   - 48rem  (768px):  tablet portrait
+   - 60rem  (960px):  desktop & 1024px (Vyasa breakpoint_md_px)
+   - 75rem  (1200px): wide desktop & 1440px
+   - 100rem (1600px): ultra-wide & 1920px framing
+   ========================================================================== */
+
+/* >= 640px (40rem): inline actions, 2-col compact grids */
+@media (min-width: 40rem) {
+  :root {
+    --setu-gutter: 1.25rem;
+  }
+
+  .vy-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .vy-btn {
+    width: auto;
+  }
+
+  #features .vy-cards,
+  #built-for .vy-cards,
+  .vy-status-cards .vy-product-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vy-latest-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* >= 768px (48rem): tablet portrait refinements */
+@media (min-width: 48rem) {
+  :root {
+    --setu-gutter: 1.5rem;
+  }
+
+  .vy-section-intro {
+    margin-bottom: 2rem;
+  }
+
+  #how .vy-product-items > li,
+  #features .vy-card,
+  #why .vy-card,
+  .vy-status-cards .vy-product-items > li {
+    padding: 1.45rem;
+  }
+
+  #panel-tour .vy-eyebrow,
+  #panel-tour .vy-card-title,
+  #panel-tour .vy-card-body {
+    padding-inline: 1.45rem;
+  }
+
+  #how .vy-product::after {
+    margin-top: 1.65rem;
+  }
+}
+
+/* >= 960px (60rem): 1024px desktop — inline header nav + above-the-fold split */
+@media (min-width: 60rem) {
+  .vy-masthead {
+    flex-wrap: nowrap;
+  }
+
+  .vy-masthead .vy-nav-toggle {
+    display: none;
+  }
+
+  .vy-masthead .vy-nav .vy-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
+    padding: 0;
+  }
+
+  .vy-masthead .vy-nav .vy-menu a {
+    font-size: 0.9375rem;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .vy-masthead .vy-nav .vy-menu li:last-child a {
+    padding: 0.45rem 0.95rem;
+  }
+
+  /* Above-the-fold 2-column Hero + Install split (visible at 1024px & 1440px) */
+  #hero-split:has(> .vy-section),
+  #hero-split > :has(> .vy-section) {
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  #how .vy-product-items,
+  #features .vy-cards,
+  #why .vy-cards,
+  .vy-status-cards .vy-product-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #panel-tour .vy-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  #built-for .vy-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .vy-latest-posts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+/* >= 1200px (75rem): 1440px desktop breathing room & centered masthead rail */
+@media (min-width: 75rem) {
+  .vy-masthead {
+    padding-inline-start: max(var(--setu-pad-start), calc((100% - var(--vy-content-width)) / 2));
+    padding-inline-end: max(var(--setu-pad-end), calc((100% - var(--vy-content-width)) / 2));
+  }
+
+  .vy-masthead .vy-nav .vy-menu {
+    gap: 0.25rem 1.25rem;
+  }
+
+  #hero-split:has(> .vy-section),
+  #hero-split > :has(> .vy-section) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 3rem;
+  }
+
+  #features .vy-card {
+    padding: 1.65rem 1.6rem;
+  }
+}
+
+/* >= 1600px (100rem): 1920px ultra-wide balanced framing */
+@media (min-width: 100rem) {
+  #hero-band {
+    padding-block: 3.5rem 4.5rem;
+  }
+
+  .vy-section {
+    padding-block: 5rem;
+  }
+}
+
+/* Reduced motion ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Touch targets and docs images (preview checks 12-11: 44px minimum, no layout shift) ---- */
+.vy-footer .vy-menu a,
+.vy-credit a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.docs-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.docs-drawer__toggle,
+.docs-toc__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* the chevron to the far edge, not against the label */
+  gap: 0.75rem;
+  min-height: 44px;
+}
+/* Breadcrumb: one centred row, no list indent; links are 44px touch targets. */
+html body .docs-crumbs ol:not([class]) { /* outranks the docs list indent ([data-section] :is(ul, ol):not([class])) */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+.docs-crumbs li {
+  display: flex;
+  align-items: center;
+}
+.docs-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.docs-search__input,
+.docs-search__button {
+  min-height: 44px;
+}
+button.docs-copy {
+  min-width: 44px;
+  min-height: 44px;
+}
+.vy-image img[src*="img-dashboard-"] {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: auto;
+}
+/* The architecture plate's labels are unreadable below 640px; the three steps above say the same. */
+@media (max-width: 39.99rem) {
+  #how .vy-product::after { display: none; }
+}
+
+/* One content rail (preview check 12-11: at 1440 the logo sat at 240px and the hero ran from 0 to 1440).
+   Text column = max(0, (width - content width) / 2) + gutter, as every section heading;
+   boxes (install card, screenshot, diagram) sit on the rail one gutter further out on wide screens. */
+html body .vy-masthead {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline-start: calc(max(0px, (100% - var(--vy-content-width)) / 2) + var(--setu-pad-start));
+  padding-inline-end: calc(max(0px, (100% - var(--vy-content-width)) / 2) + var(--setu-pad-end));
+}
+#hero-band {
+  container-type: inline-size;
+}
+html body #hero-band > #hero-split {
+  width: min(calc(100% - var(--setu-pad-start) - var(--setu-pad-end)), var(--vy-content-width));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+html body #hero-split > #hero {
+  padding-inline-start: min(var(--setu-pad-start), max(0px, (100cqw - var(--vy-content-width)) / 2));
+  padding-inline-end: 0;
+  margin-inline: 0; /* .vy-section > * centres it with auto margins, which shrinks a grid item */
+}
+
+/* Preview checks 12-11, second pass. */
+/* Docs "On this page" links: 44px touch targets. */
+.docs-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Long inline code, links and search excerpts wrap instead of running past a 320px screen. */
+main :not(pre) > code,
+.vy-post-list a,
+.vy-excerpt {
+  overflow-wrap: anywhere;
+}
+/* The install card is the box; its command has no second frame inside it. */
+html body .vy-code-examples .vy-code-example pre {
+  border: 0;
+  border-radius: 0;
+}
+/* 404: centred like every other page, not stuck to the left edge. */
+#missing .vy-hero {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+#missing .vy-actions {
+  justify-content: center;
+}
