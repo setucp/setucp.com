@@ -42,24 +42,39 @@
               }
             },
             {
-              "id": "install",
-              "kind": "code-tabs",
-              "settings": {
-                "heading": "One command to install",
-                "intro": "Fresh Ubuntu 22.04/24.04/26.04 or Debian 12/13 server, root access, ports 80 and 443 open. Brings PostgreSQL and Caddy itself.",
-                "items": [
-                  {
-                    "title": "With DNS name",
-                    "language": "sh",
-                    "code": "curl -fsSLO https://github.com/setucp/setu/releases/latest/download/install.sh && sudo bash install.sh --panel-host panel.example.com"
-                  },
-                  {
-                    "title": "No DNS name yet",
-                    "language": "sh",
-                    "code": "curl -fsSLO https://github.com/setucp/setu/releases/latest/download/install.sh && sudo bash install.sh --tls internal"
+              "id": "install-col",
+              "kind": "group",
+              "children": [
+                {
+                  "id": "install",
+                  "kind": "code-tabs",
+                  "settings": {
+                    "heading": "One command to install",
+                    "intro": "Fresh Ubuntu 22.04/24.04/26.04 or Debian 12/13 server, root access, ports 80 and 443 open. Brings PostgreSQL and Caddy itself.",
+                    "items": [
+                      {
+                        "title": "With DNS name",
+                        "language": "sh",
+                        "code": "curl -fsSLO https://github.com/setucp/setu/releases/latest/download/install.sh && sudo bash install.sh --panel-host panel.example.com"
+                      },
+                      {
+                        "title": "No DNS name yet",
+                        "language": "sh",
+                        "code": "curl -fsSLO https://github.com/setucp/setu/releases/latest/download/install.sh && sudo bash install.sh --tls internal"
+                      }
+                    ]
                   }
-                ]
-              }
+                },
+                {
+                  "id": "install-star",
+                  "kind": "cta-band",
+                  "settings": {
+                    "headline": "Running?",
+                    "label": "Star the repo to follow releases.",
+                    "url": "https://github.com/setucp/setu"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -261,7 +276,7 @@
     },
     {
       "id": "start",
-      "kind": "cta-band",
+      "kind": "hero",
       "scope": {
         "bg": "#0b1020",
         "surface": "#131a30",
@@ -272,10 +287,13 @@
         "on_primary": "#0b1020"
       },
       "settings": {
+        "align": "start",
         "headline": "Put your next binary on a server you own.",
         "subhead": "Setu is free and open source under AGPL-3.0. Read the docs, inspect the source, or run the installer.",
-        "label": "Get Setu on GitHub",
-        "url": "https://github.com/setucp/setu"
+        "primary_label": "Install Setu",
+        "primary_url": "/install",
+        "secondary_label": "Star on GitHub",
+        "secondary_url": "https://github.com/setucp/setu"
       }
     },
     {
@@ -301,6 +319,23 @@
     {
       "id": "body",
       "kind": "post-content"
+    },
+    {
+      "id": "post-cta",
+      "kind": "hero",
+      "scope": {
+        "bg": "$surface"
+      },
+      "settings": {
+        "align": "start",
+        "eyebrow": "Run Setu",
+        "headline": "Put your next binary on a server you own.",
+        "subhead": "One command on Ubuntu or Debian brings PostgreSQL, Caddy HTTPS, hardened systemd units and nightly backups.",
+        "primary_label": "Install Setu",
+        "primary_url": "/install",
+        "secondary_label": "Star on GitHub",
+        "secondary_url": "https://github.com/setucp/setu"
+      }
     },
     {
       "id": "footer",

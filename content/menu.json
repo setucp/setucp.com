@@ -9,6 +9,6 @@
     { "label": "Install", "url": "/install" },
     { "label": "Docs", "url": "/docs" },
     { "label": "Blog", "url": "/blog" },
-    { "label": "GitHub", "url": "https://github.com/setucp/setu" }
+    { "label": "Star on GitHub", "url": "https://github.com/setucp/setu" }
   ]
 }
