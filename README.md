@@ -16,6 +16,7 @@ API. It is idempotent: run it again to update, never to duplicate.
 | Pages `/install` and `/security` (from `content/pages/*.json`) | `GET /api/v1/posts/slug/page/{slug}`, `POST/PUT /api/v1/posts[/{id}]` |
 | Menus `main` (header) and `footer` | `GET/POST /api/v1/menus`, `POST /api/v1/menus/{id}/items`, `DELETE /api/v1/menus/items/{id}` |
 | Verify `GET /` contains the landing sections | public |
+| Privacy guard: no cookies and no third-party loads on every sitemap page and asset (`tools/site_guard.py`) | public |
 
 **The home page is the theme's `index` layout.** Vyasa 0.2.0 has no "front
 page" option: `GET /` always renders the active theme's `index` template.
