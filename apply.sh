@@ -207,4 +207,14 @@ for marker in 'Your binaries. Your servers. One control panel.' 'id="install"' '
               'id="features"' 'id="roadmap"'; do
   grep -qF "$marker" "$page" || die "home page is missing expected content: $marker"
 done
+# Privacy guard (owner 2026-12-17 14:00): no cookies and nothing loaded from another domain, on every sitemap page and
+# every same-origin asset (tools/site_guard.py; tests: cd tools && python3 -m unittest test_site_guard). Skipped for a
+# self-signed test host (VYASA_INSECURE=1), whose certificate the guard does not accept.
+if [ "${VYASA_INSECURE:-}" = "1" ]; then
+  log "Privacy guard skipped: VYASA_INSECURE=1"
+else
+  log "Privacy guard: no cookies, no third-party loads"
+  python3 -I "$(dirname "$0")/tools/site_guard.py" "$BASE" --allow-host setucp.com --allow-host www.setucp.com \
+    || die "the privacy guard found a cookie or a third-party load (above)"
+fi
 log "Done. Landing site is live at $BASE/ (theme $THEME_NAME v$PKG_VERSION, row $THEME_ID)"
